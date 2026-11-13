@@ -1,5 +1,6 @@
-# Documentation
+# 文档
 
-- `../README.md` / `../README.en.md` — the pin, what this repository owns, how to run the host checks.
-- `../compatibility.json` — the machine-readable pin and validation interpretation.
-- `../support/scope.json` — what is and is not claimed here.
+- [快速开始](quickstart.md) — 上游 checkout、依赖与导入
+- [支持范围](support.md) · [验证状态](validation.md)
+- [测试与验证](testing.md)
+- [开发与维护](development.md)

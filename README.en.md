@@ -1,30 +1,52 @@
-# jittor-vllm-omni
+# Jittor vLLM-Omni
 
-The pin and host contracts for running vLLM-Omni on Jittor. vLLM-Omni, vllm and Jittor are upstream;
-a defect in them is reported with its own evidence, not patched around here.
+[中文](README.md) · [Docs](docs/index.md)
 
-## Pinned versions
+The **Jittor + jittor-compat** integration for a pinned **vLLM-Omni**. Upstream vLLM-Omni and vllm are used as they are and Jittor's compat layer stands in for PyTorch; this repository owns the pin, the host contracts and the documentation.
 
-| Component | Version |
+## Versions and state
+
+| Component | Pinned version |
 |---|---|
-| Jittor | `2.0.2` @ `0a23c2410` (requires `backend_compute_stream_acquire`) |
-| vLLM-Omni | `v0.29.0rc1-58-g446c2b54` @ `446c2b5474dabffccf9a0034836eeab77c62b4b8` |
-| vllm | `==0.29.0` @ `98dff2a8` |
+| vLLM-Omni | `v0.29.0rc1-58-g446c2b54` / `446c2b547` |
+| vLLM | `0.29.0` / `98dff2a81` |
+| Jittor core | `2.0.2` / `0a23c2410` (local integration commit) |
+| jittor-compat | `2.0.2` / `0a23c2410` (local integration commit) |
+| This adapter | `2.0.0.dev1` (development) |
 
-The pin is recorded in both `compatibility.json` and `jittor_vllm_omni/pins.py`; the host contract fails when they disagree.
+Acceptance is grounded in the records bound to this source on the [support page](docs/support.en.md) and the [validation page](docs/validation.en.md). Jittor must carry the cross-thread compute-stream handoff (`backend_compute_stream_acquire`); without it vLLM-Omni's VAE decode returns noise.
 
-## Recorded run
+## Getting started
 
-The only recorded run is **MiniMax-H3 (FL2VA, TP2, Ascend 910B3)**. Its model integration, launcher flags
-and request protocol live in [JittorEcosystem/jittor-minimax-h3](https://github.com/JittorEcosystem/jittor-minimax-h3)
-on the same vllm-omni / vllm / Jittor pins. In that run Jittor measured 10.96–11.61 s end to end
-(including audio decode), against 11.53–12.06 s for torch_npu in the same window.
-
-## Host checks
+1. Follow the [quickstart](docs/quickstart.en.md) for the upstream checkout and dependencies: vLLM-Omni at the pinned commit, vllm `==0.29.0`, Jittor at the commit above.
+2. Import upstream vLLM-Omni through `PYTHONPATH` without compiling its CUDA extensions; check versions with this package's `pins`.
+3. Run the host checks to confirm the pin and the package:
 
 ```bash
-python tools/check_package.py     # pin consistency + import + pytest
-python tools/run_host_tests.py    # host contracts only
+python tools/check_package.py
+python tools/run_host_tests.py
 ```
 
-No device or whole-library support is claimed here: the Ascend record lives in `jittor-minimax-h3`, CUDA/ROCm are unverified.
+## Documentation
+
+| I want to | Entry |
+|---|---|
+| install and run upstream | [Quickstart](docs/quickstart.en.md) |
+| see which scenarios and devices are claimed | [Support](docs/support.en.md) |
+| see the pin and the evidence | [Validation](docs/validation.en.md) |
+| run the host contracts | [Testing](docs/testing.en.md) |
+| move the pin or maintain this repo | [Development](docs/development.en.md) |
+
+## Repository layout
+
+```text
+jittor_vllm_omni/  pin and version guard
+tests/             host contracts (pin consistency, package import)
+tools/             host tests and packaging checks
+support/           support declaration and case template
+docs/              user and maintainer documentation
+```
+
+Each downstream project keeps its own repository; general compute fixes go to Jittor, public Torch semantics go to compat. This repository owns only the pin, the host contracts and the documentation; upstream defects are reported with evidence.
+
+[License](LICENSE.txt) · [Upstream vLLM-Omni](https://github.com/vllm-project/vllm-omni)

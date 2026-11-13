@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "tasks": [
+    {
+      "id": "unit-tests",
+      "zh": {"id": "unit-tests", "name": "主机契约（pin 一致性 / 包导入 / 版本描述）", "state": "已验证"},
+      "en": {"id": "unit-tests", "name": "Host contracts (pin consistency / package import / version description)", "state": "verified"}
+    },
+    {
+      "id": "serve-ascend-tp2-t2va",
+      "zh": {"id": "serve-ascend-tp2-t2va", "name": "Ascend 910B3 双卡 TP2 `t2va` 请求（经由 jittor-minimax-h3 记录）", "state": "已验证（模型仓）"},
+      "en": {"id": "serve-ascend-tp2-t2va", "name": "Ascend 910B3 two-card TP2 `t2va` request (recorded in jittor-minimax-h3)", "state": "verified (model repo)"}
+    }
+  ]
+}

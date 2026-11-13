@@ -1,30 +1,52 @@
-# jittor-vllm-omni
+# Jittor vLLM-Omni
 
-在 Jittor 上运行 vLLM-Omni 的**固定版本（pin）**与宿主契约。本仓只管 pin、宿主检查和文档：
-vLLM-Omni、vllm 和 Jittor 都是上游，上游缺陷带证据单独报告，不在这里打补丁。
+[English](README.en.md) · [使用文档](docs/index.md)
 
-## 固定版本
+为固定版本的 **vLLM-Omni** 提供 **Jittor + jittor-compat** 集成。上游 vLLM-Omni 与 vllm 原样使用，Jittor 的 compat 层顶替 PyTorch；本仓维护 pin、宿主契约与文档。
 
-| 组件 | 版本 |
+## 版本与状态
+
+| 组件 | 配套版本 |
 |---|---|
-| Jittor | `2.0.2` @ `0a23c2410`（需要 `backend_compute_stream_acquire` 能力） |
-| vLLM-Omni | `v0.29.0rc1-58-g446c2b54` @ `446c2b5474dabffccf9a0034836eeab77c62b4b8` |
-| vllm | `==0.29.0` @ `98dff2a8` |
+| vLLM-Omni | `v0.29.0rc1-58-g446c2b54` / `446c2b547` |
+| vLLM | `0.29.0` / `98dff2a81` |
+| Jittor core | `2.0.2` / `0a23c2410`（本地集成提交） |
+| jittor-compat | `2.0.2` / `0a23c2410`（本地集成提交） |
+| 本 adapter | `2.0.0.dev1`（开发版） |
 
-pin 同时写在 `compatibility.json` 与 `jittor_vllm_omni/pins.py`，两者必须一致；由宿主契约检查。
+当前验收以[支持范围](docs/support.md)和[验证状态](docs/validation.md)中绑定当前源码的记录为准。Jittor 必须带跨线程 compute-stream 交接（`backend_compute_stream_acquire`），否则 vLLM-Omni 的 VAE 解码会解出噪声。
 
-## 已记录的运行
+## 开始使用
 
-目前唯一有记录的运行是 **MiniMax-H3（FL2VA，TP2，Ascend 910B3）**，其模型集成、启动参数和请求协议在
-[JittorEcosystem/jittor-minimax-h3](https://github.com/JittorEcosystem/jittor-minimax-h3)，
-与本仓使用同一组 vllm-omni / vllm / Jittor pin。该运行中 Jittor 端到端（含音频解码）为
-10.96–11.61 s，同窗口 torch_npu 为 11.53–12.06 s。
-
-## 宿主检查
+1. 按[快速开始](docs/quickstart.md)准备上游 checkout 与依赖：vLLM-Omni 固定在上表 commit，vllm 用 `==0.29.0`，Jittor 使用上表提交。
+2. 通过 `PYTHONPATH` 导入上游 vLLM-Omni，不编译它的 CUDA 扩展；用本仓的 `pins` 核对版本。
+3. 运行宿主检查，确认 pin 与包状态：
 
 ```bash
-python tools/check_package.py     # pin 一致性 + 导入 + pytest
-python tools/run_host_tests.py    # 仅宿主契约
+python tools/check_package.py
+python tools/run_host_tests.py
 ```
 
-这里不声明任何设备或整库支持：Ascend 的运行记录在 `jittor-minimax-h3`，CUDA/ROCm 未验证。
+## 文档
+
+| 我要做什么 | 入口 |
+|---|---|
+| 安装并跑通上游 | [快速开始](docs/quickstart.md) |
+| 查询当前支持的场景与设备 | [支持范围](docs/support.md) |
+| 查看选定的 pin 与执行证据 | [验证状态](docs/validation.md) |
+| 运行宿主契约 | [测试与验证](docs/testing.md) |
+| 升级 pin 或维护本仓 | [开发与维护](docs/development.md) |
+
+## 仓库结构
+
+```text
+jittor_vllm_omni/   pin 与版本守卫
+tests/              宿主契约（pin 一致性、包导入）
+tools/              宿主测试与打包检查
+support/            支持声明与场景模板
+docs/               面向使用者与维护者的文档
+```
+
+每个下游项目独立维护一个仓库；通用计算能力修回 Jittor，Torch 公共语义修回 compat。本仓只维护 pin、宿主契约与文档，上游缺陷带证据单独报告。
+
+[许可证](LICENSE.txt) · [官方 vLLM-Omni](https://github.com/vllm-project/vllm-omni)
