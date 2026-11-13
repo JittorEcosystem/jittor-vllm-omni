@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "recorded_date": "2026-11-13",
+  "package": {
+    "name": "jittor-vllm-omni",
+    "version": "2.0.0.dev1",
+    "release_status": "development",
+    "requires": {
+      "jittor": " @ https://codeload.github.com/Jittor/jittor/tar.gz/0a23c2410cf3571e15200466b4caf4019f90d8cf",
+      "jittor-compat": " @ https://codeload.github.com/Jittor/jittor/tar.gz/0a23c2410cf3571e15200466b4caf4019f90d8cf#subdirectory=compat",
+      "vllm": "==0.29.0"
+    },
+    "upstream_library_installation": "vLLM-Omni is consumed at the pinned commit; vllm==0.29.0 is its exact dependency"
+  },
+  "framework_source": {
+    "repository": "https://github.com/Jittor/jittor",
+    "commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
+    "version": "2.0.2",
+    "required_capability": "backend_compute_stream_acquire"
+  },
+  "upstream": {
+    "vllm_omni": {
+      "repository": "https://github.com/vllm-project/vllm-omni",
+      "commit": "446c2b5474dabffccf9a0034836eeab77c62b4b8",
+      "describe": "v0.29.0rc1-58-g446c2b54"
+    },
+    "vllm": {
+      "repository": "https://github.com/vllm-project/vllm",
+      "commit": "98dff2a81d747d1dba01a47f939f48c3526d4206",
+      "release": "0.29.0"
+    }
+  },
+  "interpretation": {
+    "version_guard": "Admission is not feature/device acceptance",
+    "support_record": "support/scope.json",
+    "unlisted_devices": "unverified",
+    "full_library_support": false
+  },
+  "source_contracts": [
+    {
+      "module": "jittor_vllm_omni/pins.py",
+      "constants": {
+        "FRAMEWORK_COMMIT": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
+        "FRAMEWORK_VERSION": "2.0.2",
+        "VLLM_OMNI_COMMIT": "446c2b5474dabffccf9a0034836eeab77c62b4b8",
+        "VLLM_RELEASE": "0.29.0"
+      }
+    }
+  ],
+  "validation": {
+    "host": "pin consistency, package import, environment builder",
+    "ascend": "recorded through the pinned MiniMax-H3 integration (JittorEcosystem/jittor-minimax-h3): 910B3 TP2, same vLLM-Omni and vllm pins",
+    "cuda": "unverified in this checkout",
+    "rocm": "unsupported"
+  }
+}

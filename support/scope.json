@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "package": "jittor-vllm-omni",
+  "scope": "Pin, host contracts and documentation for running vLLM-Omni on Jittor",
+  "owns": [
+    "the upstream pin (vllm-omni commit, vllm release, Jittor commit)",
+    "host contracts that keep compatibility.json and the package constants in step",
+    "the recorded validation references"
+  ],
+  "does_not_own": [
+    "vLLM-Omni, vllm or Jittor source (upstream; defects are reported with evidence)",
+    "model integrations, weights, launcher flags or request protocols (those live in JittorEcosystem/jittor-minimax-h3 for MiniMax-H3)"
+  ],
+  "claims": {
+    "host": "validated in this repository (pin consistency and package import)",
+    "ascend": "recorded through JittorEcosystem/jittor-minimax-h3 on 910B3 TP2 with the same pins",
+    "cuda": "unverified in this checkout",
+    "rocm": "unsupported"
+  }
+}
