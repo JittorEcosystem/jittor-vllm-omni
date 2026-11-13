@@ -2,7 +2,8 @@
 
 [English](README.en.md) · [使用文档](docs/index.md)
 
-为固定版本的 **vLLM-Omni** 提供 **Jittor + jittor-compat** 集成。上游 vLLM-Omni 与 vllm 原样使用，Jittor 的 compat 层顶替 PyTorch；本仓维护 pin、宿主契约与文档。
+为固定版本的 **vLLM-Omni** 提供 **Jittor + jittor-compat** 集成：上游 vLLM-Omni 与 vllm 原样使用，
+Jittor 的 compat 层顶替 PyTorch。本仓维护 pin、宿主契约与文档。
 
 ## 版本与状态
 
@@ -12,13 +13,17 @@
 | vLLM | `0.29.0` / `98dff2a81` |
 | Jittor core | `2.0.2` / `0a23c2410`（本地集成提交） |
 | jittor-compat | `2.0.2` / `0a23c2410`（本地集成提交） |
-| 本 adapter | `2.0.0.dev1`（开发版） |
+| 本包 | `2.0.0.dev1`（开发版） |
 
-当前验收以[支持范围](docs/support.md)和[验证状态](docs/validation.md)中绑定当前源码的记录为准。Jittor 必须带跨线程 compute-stream 交接（`backend_compute_stream_acquire`），否则 vLLM-Omni 的 VAE 解码会解出噪声。
+验收以[支持范围](docs/support.md)与[验证状态](docs/validation.md)中绑定当前源码的记录为准。
+
+Jittor 必须带跨线程 compute-stream 交接（`backend_compute_stream_acquire`），否则 vLLM-Omni 的
+VAE 解码会解出噪声。
 
 ## 开始使用
 
-1. 按[快速开始](docs/quickstart.md)准备上游 checkout 与依赖：vLLM-Omni 固定在上表 commit，vllm 用 `==0.29.0`，Jittor 使用上表提交。
+1. 按[快速开始](docs/quickstart.md)准备上游 checkout 与依赖：vLLM-Omni 固定在上表 commit，
+   vllm 用 `==0.29.0`，Jittor 使用上表提交。
 2. 通过 `PYTHONPATH` 导入上游 vLLM-Omni，不编译它的 CUDA 扩展；用本仓的 `pins` 核对版本。
 3. 运行宿主检查，确认 pin 与包状态：
 

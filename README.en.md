@@ -2,7 +2,9 @@
 
 [中文](README.md) · [Docs](docs/index.md)
 
-The **Jittor + jittor-compat** integration for a pinned **vLLM-Omni**. Upstream vLLM-Omni and vllm are used as they are and Jittor's compat layer stands in for PyTorch; this repository owns the pin, the host contracts and the documentation.
+The **Jittor + jittor-compat** integration for a pinned **vLLM-Omni**: upstream vLLM-Omni and vllm are
+used as they are and Jittor's compat layer stands in for PyTorch. This repository owns the pin, the
+host contracts and the documentation.
 
 ## Versions and state
 
@@ -12,9 +14,13 @@ The **Jittor + jittor-compat** integration for a pinned **vLLM-Omni**. Upstream 
 | vLLM | `0.29.0` / `98dff2a81` |
 | Jittor core | `2.0.2` / `0a23c2410` (local integration commit) |
 | jittor-compat | `2.0.2` / `0a23c2410` (local integration commit) |
-| This adapter | `2.0.0.dev1` (development) |
+| This package | `2.0.0.dev1` (development) |
 
-Acceptance is grounded in the records bound to this source on the [support page](docs/support.en.md) and the [validation page](docs/validation.en.md). Jittor must carry the cross-thread compute-stream handoff (`backend_compute_stream_acquire`); without it vLLM-Omni's VAE decode returns noise.
+Acceptance is grounded in the records bound to this source on the [support page](docs/support.en.md)
+and the [validation page](docs/validation.en.md).
+
+Jittor must carry the cross-thread compute-stream handoff (`backend_compute_stream_acquire`); without
+it vLLM-Omni's VAE decode returns noise.
 
 ## Getting started
 
